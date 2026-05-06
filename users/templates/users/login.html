@@ -1,0 +1,29 @@
+{% extends "library/base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">🔐 Вход в систему</h1>
+</div>
+
+<div class="form-container" style="max-width: 400px; margin: 0 auto;">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message message--{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-buttons">
+            <button type="submit" class="btn">Войти</button>
+        </div>
+    </form>
+
+    <p style="margin-top: 16px; text-align: center; font-size: 14px; color: #718096;">
+        Нет аккаунта? <a href="{% url 'users:register' %}" style="color: #2b6cb0;">Зарегистрироваться</a>
+    </p>
+</div>
+{% endblock %}

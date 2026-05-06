@@ -1,0 +1,29 @@
+{% extends "library/base.html" %}
+
+{% block title %}Главная{% endblock %}
+{% block nav_index %}active{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1 class="hero__title">{{ welcome_text }}</h1>
+    <p class="hero__subtitle">Управление книгами, читателями и выдачами в одном месте</p>
+</section>
+
+<section class="cards">
+    <a href="{% url 'library:books' %}" class="card">
+        <div class="card__icon">📖</div>
+        <h2 class="card__title">Книги</h2>
+        <p class="card__text">Каталог книг с возможностью поиска и фильтрации</p>
+    </a>
+    <a href="{% url 'library:readers' %}" class="card">
+        <div class="card__icon">👤</div>
+        <h2 class="card__title">Читатели</h2>
+        <p class="card__text">База читателей и история выдач</p>
+    </a>
+    <a href="{% url 'library:about' %}" class="card">
+        <div class="card__icon">ℹ️</div>
+        <h2 class="card__title">О библиотеке</h2>
+        <p class="card__text">Информация о системе и её возможностях</p>
+    </a>
+</section>
+{% endblock %}

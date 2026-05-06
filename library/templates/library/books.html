@@ -1,0 +1,58 @@
+{% extends "library/base.html" %}
+
+{% block title %}Книги{% endblock %}
+{% block nav_books %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">📖 Каталог книг</h1>
+    <p class="page-header__subtitle">Список всех книг библиотеки</p>
+</div>
+
+<div class="form-container">
+    <h2 class="form-title">Добавить книгу</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ форма.as_p }}
+        <button type="submit" class="btn">Сохранить</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Инв. №</th>
+                <th>ISBN</th>
+                <th>Название</th>
+                <th>Год</th>
+                <th>Издательство</th>
+                <th>Язык</th>
+                <th>Жанр</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for книга in книги %}
+            <tr>
+                <td>{{ книга.инв_номер }}</td>
+                <td>{{ книга.ISBN }}</td>
+                <td>{{ книга.название }}</td>
+                <td>{{ книга.год }}</td>
+                <td>{{ книга.издательство }}</td>
+                <td>{{ книга.язык }}</td>
+                <td>{{ книга.жанр }}</td>
+                <td class="actions">
+                    <a href="{% url 'library:book_edit' книга.инв_номер %}" class="btn btn--edit">✏️</a>
+                    <a href="{% url 'library:book_delete' книга.инв_номер %}" class="btn btn--danger">🗑️</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="table__empty">Книги ещё не добавлены</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

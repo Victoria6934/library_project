@@ -1,0 +1,44 @@
+{% extends "library/base.html" %}
+
+{% block title %}О библиотеке{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">ℹ️ О библиотеке</h1>
+    <p class="page-header__subtitle">Информация о подсистеме</p>
+</div>
+
+<div class="about">
+    <div class="about__block">
+        <h2 class="about__title">Подсистема «Библиотека»</h2>
+        <p class="about__text">
+            Данная система разработана для автоматизации работы библиотеки.
+            Она обеспечивает управление книжным фондом, учёт читателей,
+            контроль выдач и возвратов, а также начисление штрафов за просрочку.
+        </p>
+    </div>
+
+    <div class="about__block">
+        <h2 class="about__title">Используемые технологии</h2>
+        <ul class="about__list">
+            <li>Python 3.x</li>
+            <li>Django Framework</li>
+            <li>PostgreSQL</li>
+            <li>HTML5 / CSS3</li>
+        </ul>
+    </div>
+
+    <div class="about__block">
+        <h2 class="about__title">Основные модули</h2>
+        <ul class="about__list">
+            <li>Читатели — регистрация и учёт читателей</li>
+            <li>Книги — каталог книжного фонда</li>
+            <li>Авторы — сведения об авторах</li>
+            <li>Экземпляры — физические экземпляры книг</li>
+            <li>Выдачи — учёт выдач и возвратов</li>
+            <li>Штрафы — начисление и оплата штрафов</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

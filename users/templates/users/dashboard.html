@@ -1,0 +1,55 @@
+{% extends "library/base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">👤 Личный кабинет</h1>
+</div>
+
+<div class="about">
+    <div class="about__block">
+        <h2 class="about__title">Информация о пользователе</h2>
+        <ul class="about__list">
+            <li>Логин: {{ user.username }}</li>
+            <li>Email: {{ user.email }}</li>
+            <li>Роль: {{ user.get_role_display }}</li>
+            <li>Телефон: {{ user.phone|default:"не указан" }}</li>
+        </ul>
+    </div>
+
+    <div class="about__block">
+        <h2 class="about__title">Права доступа</h2>
+        <ul class="about__list">
+            {% if user.is_superuser %}
+                <li>Суперпользователь — полный доступ</li>
+            {% endif %}
+            {% if user.is_staff %}
+                <li>Доступ к админ-панели</li>
+            {% endif %}
+            {% if perms.users.can_view_reports %}
+                <li>Просмотр отчётов</li>
+            {% endif %}
+            {% if perms.users.can_assign_roles %}
+                <li>Назначение ролей</li>
+            {% endif %}
+            {% if not user.is_superuser and not user.is_staff %}
+                <li>Стандартный доступ</li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="about__block">
+        <h2 class="about__title">Действия</h2>
+        <ul class="about__list">
+            {% if user.is_staff %}
+                <li><a href="/admin/" style="color: #2b6cb0;">Панель администратора</a></li>
+            {% endif %}
+            {% if perms.users.can_view_reports %}
+                <li><a href="{% url 'users:reports' %}" style="color: #2b6cb0;">Отчёты</a></li>
+            {% endif %}
+            <li><a href="{% url 'users:logout' %}" style="color: #e53e3e;">Выйти</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

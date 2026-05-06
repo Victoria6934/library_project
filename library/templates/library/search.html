@@ -1,0 +1,78 @@
+{% extends "library/base.html" %}
+
+{% block title %}Поиск{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">🔍 Поиск</h1>
+</div>
+
+<div class="form-container">
+    <form method="get">
+        <div class="search-box">
+            <input type="text" name="q" value="{{ запрос }}" 
+                   placeholder="Введите название книги или ФИО читателя..."
+                   class="search-input">
+            <button type="submit" class="btn">Найти</button>
+        </div>
+    </form>
+</div>
+
+{% if запрос %}
+<div class="page-header">
+    <h2 class="page-header__title">Книги</h2>
+</div>
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Инв. №</th>
+                <th>Название</th>
+                <th>Год</th>
+                <th>Жанр</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for книга in книги %}
+            <tr>
+                <td>{{ книга.инв_номер }}</td>
+                <td>{{ книга.название }}</td>
+                <td>{{ книга.год }}</td>
+                <td>{{ книга.жанр }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="table__empty">Книги не найдены</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="page-header" style="margin-top:28px">
+    <h2 class="page-header__title">Читатели</h2>
+</div>
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ФИО</th>
+                <th>Телефон</th>
+                <th>Email</th>
+                <th>Категория</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for читатель in читатели %}
+            <tr>
+                <td>{{ читатель.ФИО }}</td>
+                <td>{{ читатель.телефон }}</td>
+                <td>{{ читатель.email }}</td>
+                <td>{{ читатель.категория }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="table__empty">Читатели не найдены</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

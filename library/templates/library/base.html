@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Библиотека{% endblock %} | Свет знаний</title>
+    <link rel="stylesheet" href="{% static 'library/css/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header__logo">
+                <span class="header__icon">📚</span>
+                <span class="header__name">Свет знаний</span>
+            </div>
+            <nav class="nav">
+                <a href="{% url 'library:index' %}" class="nav__link {% block nav_index %}{% endblock %}">Главная</a>
+                <a href="{% url 'library:books' %}" class="nav__link {% block nav_books %}{% endblock %}">Книги</a>
+                <a href="{% url 'library:readers' %}" class="nav__link {% block nav_readers %}{% endblock %}">Читатели</a>
+                <a href="{% url 'library:about' %}" class="nav__link {% block nav_about %}{% endblock %}">О библиотеке</a>
+                <a href="{% url 'library:search' %}" class="nav__link {% block nav_search %}{% endblock %}">🔍 Поиск</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'users:dashboard' %}" class="nav__link">👤 {{ user.username }}</a>
+                    <a href="{% url 'users:logout' %}" class="nav__link">Выйти</a>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="nav__link">Войти</a>
+                    <a href="{% url 'users:register' %}" class="nav__link">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message message--{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; КарТУ 2026 — Подсистема «Библиотека»</p>
+        </div>
+    </footer>
+
+</body>
+</html>

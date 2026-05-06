@@ -1,0 +1,23 @@
+{% extends "library/base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">📝 Регистрация</h1>
+</div>
+
+<div class="form-container" style="max-width: 500px; margin: 0 auto;">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-buttons">
+            <button type="submit" class="btn">Зарегистрироваться</button>
+        </div>
+    </form>
+
+    <p style="margin-top: 16px; text-align: center; font-size: 14px; color: #718096;">
+        Уже есть аккаунт? <a href="{% url 'users:login' %}" style="color: #2b6cb0;">Войти</a>
+    </p>
+</div>
+{% endblock %}

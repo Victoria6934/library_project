@@ -1,0 +1,56 @@
+{% extends "library/base.html" %}
+
+{% block title %}Читатели{% endblock %}
+{% block nav_readers %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">👤 Читатели</h1>
+    <p class="page-header__subtitle">Список зарегистрированных читателей</p>
+</div>
+
+<div class="form-container">
+    <h2 class="form-title">Добавить читателя</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ форма.as_p }}
+        <button type="submit" class="btn">Сохранить</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ФИО</th>
+                <th>ИИН</th>
+                <th>Телефон</th>
+                <th>Email</th>
+                <th>Категория</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for читатель in читатели %}
+            <tr>
+                <td>{{ читатель.id }}</td>
+                <td>{{ читатель.ФИО }}</td>
+                <td>{{ читатель.ИИН }}</td>
+                <td>{{ читатель.телефон }}</td>
+                <td>{{ читатель.email }}</td>
+                <td>{{ читатель.категория }}</td>
+                <td class="actions">
+                    <a href="{% url 'library:reader_edit' читатель.id %}" class="btn btn--edit">✏️</a>
+                    <a href="{% url 'library:reader_delete' читатель.id %}" class="btn btn--danger">🗑️</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="table__empty">Читатели ещё не добавлены</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
